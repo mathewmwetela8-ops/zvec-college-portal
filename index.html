@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZVEC College · Courses, calendar and admissions 2027</title>
+<meta name="description" content="ZVEC College (Zambia Vocational & Entrepreneurship College), Lusaka: 2027 courses in food production, baking, pastry, culinary skills and event décor. Fees, start dates and online applications.">
+<meta property="og:title" content="ZVEC College · Courses and admissions 2027">
+<meta property="og:description" content="Fees, start dates, course outlines and online applications for ZVEC College, Lusaka.">
+<meta property="og:image" content="logo.jpg">
+<link rel="icon" href="logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#12446F;--deep:#0A2742;--deeper:#061A2D;--teal:#3AD6B0;--teal2:#20B892;--mint:#E9FBF5;--ink:#16222E;--muted:#4C5E6E;--line:#DCE8EF;--paper:#F6FAFC;--gold:#F5B841;--coral:#F2706B;--violet:#7B6CF6;--radius:18px;--shadow:0 18px 50px -24px rgba(10,39,66,.45)}
+*{box-sizing:border-box}
+body{margin:0;font:400 15px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3,h4{font-family:Montserrat,sans-serif;margin:0;line-height:1.15;letter-spacing:-.01em}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);border-color:transparent}
+.hidden{display:none!important}
+.kicker{font:700 11px/1 Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--teal2);display:inline-flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:26px;height:2px;background:linear-gradient(90deg,var(--teal),transparent)}
+.btn{border:0;border-radius:999px;padding:10px 18px;font-weight:700;background:linear-gradient(135deg,var(--teal),var(--teal2));color:var(--deeper);box-shadow:0 10px 24px -12px rgba(32,184,146,.8);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line);box-shadow:none}
+.btn.small{padding:6px 12px;font-size:13px}
+.btn.navy{background:var(--navy);color:#fff}
+
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(1000px 600px at 85% 0%,rgba(58,214,176,.25),transparent 60%),linear-gradient(180deg,var(--deep),var(--deeper));color:#fff}
+.login-card{width:min(440px,100%);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);border-radius:24px;padding:32px;text-align:center}
+.login-card img{width:110px;margin:0 auto 14px;border-radius:16px;background:#fff;padding:6px}
+.login-card h1{font-size:26px;font-weight:900}
+.login-card p{color:#D5E5EF;margin:6px 0 20px}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.roles button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:14px;padding:12px 6px;font-weight:600}
+.roles button.on{background:var(--teal);color:var(--deeper);border-color:var(--teal)}
+.login-card input{margin-bottom:10px;background:rgba(255,255,255,.92)}
+.login-card .btn{width:100%;margin-top:6px;padding:13px}
+.proto-note{font-size:12px;color:#9FB8CA;margin-top:14px}
+
+/* shell */
+#app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{background:linear-gradient(180deg,var(--deep),var(--deeper));color:#fff;padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 18px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:12px}
+.brand img{width:44px;border-radius:10px;background:#fff;padding:3px}
+.brand b{font:800 15px Montserrat,sans-serif;display:block}
+.brand small{font:600 10px Inter;letter-spacing:.14em;color:var(--teal);text-transform:uppercase}
+nav a{display:flex;align-items:center;gap:10px;color:#D5E5EF;text-decoration:none;padding:10px 12px;border-radius:12px;font-weight:600;margin-bottom:2px;cursor:pointer}
+nav a:hover{background:rgba(255,255,255,.07);color:#fff}
+nav a.active{background:linear-gradient(90deg,rgba(58,214,176,.25),rgba(58,214,176,.05));color:#fff;box-shadow:inset 3px 0 0 var(--teal)}
+nav a span{width:22px;text-align:center}
+.who{margin-top:auto;padding:12px;border-radius:14px;background:rgba(255,255,255,.06);font-size:13px}
+.who b{display:block;font-size:14px}
+.who button{margin-top:8px;background:none;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:5px 12px;font-size:12px}
+main{padding:28px clamp(16px,3vw,40px) 60px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.top h2{font-size:clamp(24px,3vw,34px);font-weight:900;color:var(--deep)}
+.top h2 em{font-style:normal;background:linear-gradient(90deg,var(--teal2),var(--navy));-webkit-background-clip:text;background-clip:text;color:transparent}
+.top p{color:var(--muted);margin-top:4px}
+.grid{display:grid;gap:18px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.card h3{font-size:17px;color:var(--deep);margin-bottom:12px}
+.stat{position:relative;overflow:hidden;color:#fff;border:0}
+.stat .n{font:900 34px Montserrat;display:block}
+.stat .l{font-size:13px;opacity:.9}
+.stat::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.14)}
+.s1{background:linear-gradient(135deg,var(--navy),var(--deep))}
+.s2{background:linear-gradient(135deg,var(--teal2),#0F8C72)}
+.s3{background:linear-gradient(135deg,#F59E3B,#E46B2E)}
+.s4{background:linear-gradient(135deg,var(--violet),#5141C9)}
+.hero{background:radial-gradient(700px 300px at 90% 0%,rgba(58,214,176,.35),transparent 60%),linear-gradient(135deg,var(--deep),var(--navy));color:#fff;border-radius:22px;padding:26px 28px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.hero h3{font-size:22px;font-weight:900}
+.hero p{color:#D5E5EF}
+.list{display:grid;gap:10px}
+.item{display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;background:var(--paper)}
+.date{min-width:52px;text-align:center;border-radius:12px;background:#fff;border:1px solid var(--line);padding:4px}
+.date b{display:block;font:900 18px Montserrat;color:var(--deep)}
+.date small{font-size:10px;text-transform:uppercase;color:var(--muted);font-weight:700}
+.item .t{font-weight:600;font-size:14px}
+.item .m{font-size:12px;color:var(--muted)}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.03em}
+.t-intake{background:#DDF7EF;color:#0F7A60}.t-grad{background:#FFF1D6;color:#9A6200}.t-exam{background:#FDE2E1;color:#B3302B}.t-holiday{background:#E6EEF6;color:var(--navy)}.t-empower{background:#ECE9FE;color:#4B3BC0}.t-opening{background:#D9F1FF;color:#0B6A9E}.t-class{background:#E3F6E8;color:#23793C;border-left:3px solid #3FB65F}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:700 12px Inter;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:10px;border-bottom:2px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line)}
+td input{padding:6px 8px;width:80px}
+.grade{font:800 13px Montserrat;padding:3px 10px;border-radius:8px}
+.gA{background:#DDF7EF;color:#0F7A60}.gB{background:#E1EEFB;color:var(--navy)}.gC{background:#FFF1D6;color:#9A6200}.gF{background:#FDE2E1;color:#B3302B}
+/* calendar */
+.cal-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.cal-head h3{margin:0;font-size:22px;min-width:200px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .dow{font:700 11px Inter;text-transform:uppercase;color:var(--muted);text-align:center;padding:4px}
+.day{min-height:92px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;font-size:11px;overflow:hidden}
+.day.empty{background:transparent;border:0}
+.day .d{font:800 13px Montserrat;color:var(--deep)}
+.day.today{outline:2px solid var(--teal)}
+.day .ev{display:block;margin-top:3px;padding:2px 6px;border-radius:6px;font-weight:600;line-height:1.3}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.course{display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.course .band{height:6px;margin:-20px -20px 6px;background:linear-gradient(90deg,var(--teal),var(--navy))}
+.course .meta{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.course .meta span{background:var(--paper);padding:3px 9px;border-radius:999px}
+.course p{color:var(--muted);font-size:14px;flex:1}
+.emp .band{background:linear-gradient(90deg,var(--violet),var(--coral))}
+.tt{display:grid;grid-template-columns:90px repeat(5,1fr);gap:6px;font-size:13px}
+.tt div{padding:8px;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.tt .h{background:var(--deep);color:#fff;font-weight:700;text-align:center;border:0}
+.tt .slot{background:var(--mint);border-color:#BDEFE0;font-weight:600;color:var(--deep)}
+.tt .slot.prac{background:#FFF4E0;border-color:#F8DDA8}
+.form{display:grid;gap:10px}
+.form label{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--deep);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;transition:transform .3s,opacity .3s;opacity:0;z-index:99;box-shadow:var(--shadow)}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.banner{background:#FFF8E6;border:1px solid #F8DDA8;color:#7A5200;padding:8px 14px;border-radius:12px;font-size:13px;margin-bottom:16px}
+/* public site */
+#public{min-height:100vh;background:var(--paper)}
+.pnav{position:sticky;top:0;z-index:30;background:rgba(6,26,45,.92);backdrop-filter:blur(12px);color:#fff}
+.pnav .in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+.pnav img{height:42px;border-radius:10px;background:#fff;padding:3px}
+.pnav b{font:800 15px Montserrat}
+.pnav small{display:block;font:600 10px Inter;letter-spacing:.14em;color:var(--teal);text-transform:uppercase}
+.pnav .links{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.pnav .links a{color:#E3EEF5;text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px;cursor:pointer}
+.pnav .links a:hover{background:rgba(255,255,255,.1)}
+.phero{background:radial-gradient(1000px 500px at 85% 0%,rgba(58,214,176,.28),transparent 60%),linear-gradient(180deg,var(--deep),var(--deeper));color:#fff;padding:70px 20px 90px}
+.phero .in,.psec{max-width:1180px;margin:0 auto}
+.phero h1{font-size:clamp(34px,5vw,60px);font-weight:900;margin:12px 0}
+.phero h1 em{font-style:normal;background:linear-gradient(90deg,#fff,var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.phero p{color:#D5E5EF;max-width:60ch;font-size:17px}
+.phero .kicker{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:34px}
+.steps div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px 16px;font-size:14px;color:#D5E5EF}
+.steps b{display:block;color:#fff;font:800 15px Montserrat;margin-bottom:2px}
+.steps i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:var(--deeper);font-weight:800;margin-bottom:8px}
+.psec{padding:50px 20px}
+.price{font:900 26px Montserrat;color:var(--deep)}
+.price small{font:600 12px Inter;color:var(--muted)}
+.seats{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;display:inline-block}
+.seat-ok{background:#DDF7EF;color:#0F7A60}.seat-over{background:#FFF1D6;color:#9A6200}.seat-closed{background:#FDE2E1;color:#B3302B}.seat-na{background:#E6EEF6;color:var(--navy)}
+.fees{width:100%;font-size:14px}.fees td{padding:6px 0;border-bottom:1px dashed var(--line)}.fees td:last-child{text-align:right;font-weight:600}.fees tr.tot td{border:0;font-weight:800;color:var(--deep);padding-top:10px}
+.intk{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--paper);margin-bottom:6px;font-size:14px}
+/* modal */
+#modal{position:fixed;inset:0;background:rgba(6,26,45,.6);display:grid;place-items:center;z-index:90;padding:16px}
+#modal .box{background:#fff;border-radius:22px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:26px;box-shadow:var(--shadow);position:relative}
+#modal .x{position:absolute;right:14px;top:12px;border:0;background:var(--paper);border-radius:50%;width:34px;height:34px;font-size:16px}
+.pw{position:relative}.pw button{position:absolute;right:6px;top:5px;border:0;background:none;color:var(--navy);font-weight:700;font-size:12px;padding:6px 8px;margin:0}
+.err{color:#FFB4B0;font-size:13px;min-height:18px;margin-top:6px}
+.letter{border:2px solid var(--line);border-radius:16px;padding:22px}
+.letter .lh{display:flex;gap:12px;align-items:center;border-bottom:2px solid var(--teal);padding-bottom:12px;margin-bottom:14px}
+.letter .lh img{width:60px}
+.bignum{font:900 30px Montserrat;color:var(--deep);background:var(--mint);border-radius:12px;padding:8px 14px;display:inline-block;letter-spacing:.04em}
+.outline li{margin-bottom:4px}
+@media print{body *{visibility:hidden}#modal,#modal *{visibility:visible}#modal{position:absolute;background:none}#modal .x,#modal .noprint{display:none}}
+.mtop{display:none}
+@media(max-width:860px){#app{grid-template-columns:1fr}aside{position:fixed;inset:0 30% 0 0;z-index:40;transform:translateX(-100%);transition:transform .3s;height:100%}aside.open{transform:none}.mtop{display:flex;align-items:center;gap:10px;margin-bottom:14px}.mtop button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 12px}.day{min-height:64px;font-size:9px}.tt{grid-template-columns:70px repeat(5,minmax(90px,1fr));overflow-x:auto}}
+
+a.btn{text-decoration:none;display:inline-block}
+.pnav .links a.on:not(.btn){background:rgba(58,214,176,.18);color:#fff}
+.pnav a.brandlink{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
+footer{background:var(--deeper);color:#9FB8CA;font-size:13px;text-align:center;padding:26px 20px}
+footer a{color:var(--teal)}
+@media(max-width:700px){.pnav .in{flex-wrap:wrap}.pnav .links{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}.pnav .links a{white-space:nowrap}.day{min-height:64px;font-size:9px}}
+</style>
+</head>
+<body>
+<section id="public">
+  <div class="pnav"><div class="in">
+    <a class="brandlink" href="#home"><img src="logo.jpg" alt="ZVEC College logo"><div><b>ZVEC College</b><small>Zambia Vocational &amp; Entrepreneurship College</small></div></a>
+    <div class="links"><a data-p="home" href="#home">Home</a><a data-p="courses" href="#courses">Courses</a><a data-p="calendar" href="#calendar">Calendar</a><a data-p="empowerment" href="#empowerment">Empowerment</a><a data-p="apply" href="#apply" class="btn small" style="color:var(--deeper)">Apply</a></div>
+  </div></div>
+  <div id="pview"></div>
+</section>
+<footer>© ZVEC College, part of the <a href="https://www.zvecgroup.org">ZVEC Group</a> · 0979 665 300 · <a href="mailto:zveccollege@zvecgroup.org">zveccollege@zvecgroup.org</a></footer>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const TAGS={intake:["Start date","t-intake"],grad:["Graduation","t-grad"],exam:["TEVETA exams","t-exam"],holiday:["Public holiday","t-holiday"],empower:["Empowerment","t-empower"],opening:["New class","t-opening"],class:["Class week","t-class"]};
+const OVERFLOW=5; // extra places allowed above each class limit
+const K=n=>"K"+n.toLocaleString("en");
+const fmt=([m,d])=>`${d} ${MONTHS[m].slice(0,3)} 2027`;
+
+// ---------- 2027 calendar from the ZVEC College planner ----------
+const E=(m,d,type,title)=>({m,d,type,title});
+const range=(m,a,b,type,title)=>Array.from({length:b-a+1},(_,i)=>E(m,a+i,type,title));
+// Professional Culinary Skills (1 month): week 1 baking, week 2 pastry, weeks 3-4 joined with the Cooking for Events class
+const pcs=(m,d)=>{const out=[],parts=[[0,"Professional Baking (PCS week 1)"],[7,"Professional Pastry (PCS week 2)"],[14,"Cooking for Events + PCS (week 3)"],[21,"Cooking for Events + PCS (week 4)"]];
+ parts.forEach(([off,l])=>{for(let i=0;i<5;i++){const t=new Date(2027,m,d+off+i);out.push(E(t.getMonth(),t.getDate(),"class",l))}});
+ const ce=new Date(2027,m,d+14);out.push(E(ce.getMonth(),ce.getDate(),"intake","Cooking for Events (joins PCS class)"));return out};
+const BASE_EVENTS=[
+ ...pcs(3,12),...pcs(7,16),...pcs(10,15),
+ E(0,1,"holiday","New Year's Day"),E(0,11,"intake","Food Production full course (3 months)"),E(0,25,"intake","Pastry & Baking"),E(0,29,"grad","Pastry & Baking"),
+ E(1,1,"intake","Event Décor"),E(1,5,"grad","Event Décor"),E(1,22,"intake","Pastry & Baking"),E(1,26,"grad","Pastry & Baking"),
+ E(2,1,"intake","Event Décor"),E(2,1,"empower","Evening classes 17:00–20:00, campaign for working women & youth"),E(2,5,"grad","Event Décor"),E(2,8,"holiday","Women's Day"),E(2,12,"holiday","Youth Day"),E(2,15,"empower","Easter special class: Amarula cake & confectionery snacks"),E(2,19,"grad","Easter special class"),...range(2,22,25,"exam","TEVETA examinations"),E(2,26,"holiday","Good Friday"),E(2,27,"holiday","Holy Saturday"),E(2,29,"holiday","Easter Monday"),...range(2,30,31,"exam","TEVETA examinations"),
+ ...range(3,1,2,"exam","TEVETA examinations"),...range(3,5,8,"exam","TEVETA examinations"),E(3,9,"exam","TEVETA examinations (final day)"),E(3,12,"intake","Baking"),E(3,12,"intake","Professional Culinary Skills (1 month)"),E(3,16,"grad","Baking"),E(3,19,"intake","Pastry"),E(3,19,"intake","Event Décor"),E(3,23,"grad","Pastry"),E(3,23,"grad","Event Décor"),E(3,28,"holiday","Kenneth Kaunda Day"),
+ E(4,1,"holiday","Labour Day"),E(4,7,"grad","Professional Culinary Skills"),E(4,7,"grad","Cooking for Events"),E(4,10,"opening","Opening of Food Production (TEVETA)"),E(4,17,"empower","Outreach class, Shibuyunji"),E(4,25,"holiday","Africa Freedom Day"),
+ E(5,7,"intake","Pastry & Baking"),E(5,11,"grad","Pastry & Baking"),E(5,14,"intake","Event Décor"),E(5,18,"grad","Event Décor"),
+ E(6,5,"holiday","Heroes' Day"),E(6,6,"holiday","Unity Day"),E(6,12,"intake","Pastry & Baking"),E(6,16,"grad","Pastry & Baking"),E(6,19,"intake","Event Décor"),E(6,23,"grad","Event Décor"),...range(6,26,30,"exam","TEVETA examinations"),
+ E(7,2,"holiday","Farmers' Day"),...range(7,3,6,"exam","TEVETA examinations"),...range(7,9,13,"exam","TEVETA examinations"),E(7,16,"intake","Professional Culinary Skills (1 month)"),
+ E(8,13,"opening","New TEVETA class: Food Production"),E(8,17,"grad","Professional Culinary Skills"),
+ E(9,4,"empower","Independence campaign: Baking"),E(9,8,"grad","Baking"),E(9,11,"empower","Independence campaign: Pastry"),E(9,15,"grad","Pastry"),E(9,18,"empower","Independence campaign: Event Décor"),E(9,24,"holiday","Independence Day"),E(9,25,"holiday","Independence Day (holiday)"),
+ E(10,15,"intake","Professional Culinary Skills (1 month)"),...range(10,22,26,"class","Events Management: Event Décor"),...range(10,29,30,"exam","TEVETA examinations"),
+ ...range(11,1,3,"exam","TEVETA examinations"),...range(11,6,10,"exam","TEVETA examinations"),E(11,24,"grad","Professional Culinary Skills"),E(11,25,"holiday","Christmas Day"),E(11,29,"holiday","Day of Prayer & Christian Heritage")
+];
+
+// ---------- courses, fees and intakes (intakes follow the 2027 planner) ----------
+const COURSES=[
+ {id:"FP",name:"Food Production (TEVETA)",dur:"3 months",level:"TEVETA certificate",desc:"Full professional kitchen course: food safety, cooking methods, menu planning and costing. Ends with TEVETA examinations.",
+  fees:[["Tuition (3 months)",7500],["Uniform: T-shirt",150],["Uniform: shirt",150],["Apron",150]],appFee:150,intakes:[[0,11],[4,10],[8,13]]},
+ {id:"BK",name:"Baking",dur:"1 week",level:"Short course",desc:"Five days: baking tools, ingredients and recipes, vanilla, marble and lemon cakes, filling, crumb coating, piping and cake decorating, plus cake costing and marketing.",
+  fees:[["Training",750],["Apron",150],["Certificate",50]],intakes:[[0,25],[1,22],[3,12],[5,7],[6,12],[9,4]]},
+ {id:"PS",name:"Pastry",dur:"1 week",level:"Short course",desc:"",
+  fees:[["Training",750],["Apron",150],["Certificate",50]],intakes:[[0,25],[1,22],[3,19],[5,7],[6,12],[9,11]]},
+ {id:"ED",name:"Event Décor",dur:"1 week",level:"Short course",desc:"Balloon décor, flower arrangements, car décor, room décor, Chilanga Mulilo décor and gift packaging.",
+  fees:[["Training",1000],["Apron",150],["Certificate",50]],intakes:[[1,1],[2,1],[3,19],[5,14],[6,19],[9,18]]},
+ {id:"PCS",name:"Professional Culinary Skills",dur:"1 month",level:"Certificate",desc:"One month: baking in week 1, pastry in week 2, then cookery in weeks 3 and 4 alongside the Cooking for Events class.",
+  fees:[["Tuition (baking, pastry & cookery)",3000]],intakes:[[3,12],[7,16],[10,15]]},
+ {id:"CE",name:"Cooking for Events",dur:"2 weeks",level:"Short course",desc:"Cookery only: bulk cooking, buffets and catering for functions. Runs in the last two weeks of each Professional Culinary Skills month.",
+  fees:[["Tuition (cookery)",1800]],intakes:[[3,26],[7,30],[10,29]]}
+];
+const C=id=>COURSES.find(c=>c.id===id);
+const DRESS=id=>id==="ED"?"College uniform: white shirt and black bottoms, with an apron.":"White chef jacket (required). Chef cap and hairnet encouraged.";
+const dressHTML=id=>`<p style="font-size:13px;background:var(--mint);border-radius:10px;padding:8px 12px;margin-top:8px">👔 <b>Dress code:</b> ${DRESS(id)}</p>`;
+const total=c=>c.fees?c.fees.reduce((a,f)=>a+f[1],0):null;
+const DEFAULT_EMP=[
+ {name:"Evening classes for working women & youth",when:"From 1 Mar 2027 · 17:00–20:00",desc:"After-work classes so people with jobs can learn a skill and start earning on the side."},
+ {name:"Easter special class",when:"15–19 Mar 2027",desc:"Amarula cake and confectionery snacks for the Easter season."},
+ {name:"Outreach class, Shibuyunji",when:"17 May 2027",desc:"Community skills class delivered in Shibuyunji."},
+ {name:"Independence campaign",when:"4–22 Oct 2027",desc:"Baking, pastry and event décor at campaign prices, celebrating Independence Day."}
+];
+const OUTLINES={ED:"Professional Event Décor\n# What you'll learn\nBalloon décor\nFlower arrangements\nCar décor\nRoom décor\nChilanga Mulilo décor\nGift packaging",PCS:"1-month Professional Culinary Skills course\n# Week 1: Professional cake baking and décor\nCakes\nCake décor\n# Week 2: Professional pastry\nPastries\n# Weeks 3 and 4: Cookery\nCookery, taught together with the Cooking for Events class",BK:"5-day Baking and Cake Decorating course\n# Day 1: Introduction\nIntroduction to baking tools and equipment\nIntroduction to ingredients\nIntroduction to recipes\n# Day 2: Cake baking\nVanilla cake and its variations\nMarble cake\nLemon cake\n# Day 3: Cake filling and decorating\nPractical: preparing and using Fino Whip\nPractical: layering and filling cakes\nPractical: crumb coating\nPractical: basic cake decorating techniques\nPractical: piping techniques\nBusiness: cake costing and pricing\nBusiness: marketing your baking business\nBusiness: how to attract customers\n# Day 4: Practical assessment\nBake a cake independently\nDemonstrate correct measuring of ingredients\nApply the correct mixing method\nDemonstrate proper oven management\nProduce a well-baked cake\n# Day 5: Cake finishing, final assessment and graduation\nPractical: preparing whipping cream\nPractical: creaming and filling cakes\nPractical: crumb coating\nPractical: smooth cake finishing\nPractical: sharp-edge techniques\nPractical: cake decoration\nPractical: piping and border designs\nPractical: final cake presentation\nFinal assessment: finished cakes marked and checked by the chefs\nStudents showcase their finished cakes\nTrainer's feedback and corrections\nQuestions and answers\nAwarding of certificates\nGraduation and group photographs\n# Expected outcome\nBy the end of the five days, every student should have the confidence to bake cakes, fill them, cream them, decorate them and begin taking customer orders.",FP:"Entry requirements: no prior qualifications or results required\n# Module 1: Introduction to Food Production\nIntroduction to food production\nKitchen safety and hygiene practices\nFood handling and preparation techniques\nBasic cooking methods\n# Module 2: Food Safety and Hygiene\nFood safety and hygiene principles\nPersonal hygiene practices for food handlers\nCleaning and sanitizing procedures\nPest control and waste management\n# Module 3: Kitchen Operations\nKitchen organization and management\nMenu planning and costing\nFood preparation and cooking techniques\nKitchen equipment and utensils\n# Module 4: Food Preparation and Cooking\nPreparation of meats, poultry and seafood\nPreparation of vegetables, fruits and salads\nPreparation of grains, legumes and dairy products\nCooking techniques: roasting, grilling, frying and steaming\n# Module 5: Practical Food Production\nPractical application of food production skills\nPreparation of meals for different occasions and cultures\nFood presentation and plating techniques\nKitchen management and supervision\n# Module 6: Advanced Food Production\nAdvanced cooking techniques: sous vide, molecular gastronomy\nPreparation of complex dishes: sauces, soups, desserts\nFood presentation and plating techniques\nKitchen management and supervision\n# Module 7: Entrepreneurship and Business Skills\nEntrepreneurship principles\nBusiness planning and management\nMarketing and sales techniques\nFinancial management and accounting\n# Assessment\nPractical assessments (60%)\nWritten examinations (30%)\nAssignments and projects (10%)\n# Certification\nTEVETA Zambia Trade Test Certificate in Food Production Level 3"};
+
+// ---------- public site logic ----------
+const WA="260979665300"; // official applications WhatsApp: 0979 665 300
+const NOW=new Date();
+const isUpcoming=([m,d])=>new Date(2027,m,d)>=new Date(NOW.getFullYear(),NOW.getMonth(),NOW.getDate());
+const tag=t=>`<span class="tag ${TAGS[t][1]}">${TAGS[t][0]}</span>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2600)};
+const events=()=>[...BASE_EVENTS].sort((a,b)=>a.m-b.m||a.d-b.d);
+let calMonth=NOW.getFullYear()===2027?NOW.getMonth():0;
+
+function feeTable(c){
+  return `<table class="fees">${c.fees.map(f=>`<tr><td>${f[0]}</td><td>${K(f[1])}</td></tr>`).join("")}<tr class="tot"><td>Total</td><td>${K(total(c))}</td></tr>${c.appFee?`<tr><td style="color:var(--muted)">Application fee (non-refundable, paid when applying)</td><td>${K(c.appFee)}</td></tr>`:""}</table>`;
+}
+const outlineHTML=id=>OUTLINES[id]?`<div class="outline">${OUTLINES[id].split("\n").filter(x=>x.trim()).map(x=>x.startsWith("#")?`<h4 style="margin:14px 0 4px;color:var(--deep);font-size:14px">${esc(x.replace(/^#+\s*/,""))}</h4>`:`<div style="padding:2px 0 2px 14px;border-left:2px solid var(--teal);margin:2px 0;font-size:14px">${esc(x)}</div>`).join("")}</div>`:"";
+const CAPS={FP:50,BK:50,PS:25,ED:25,PCS:50,CE:50};
+
+function modal(html){closeModal();const m=document.createElement("div");m.id="modal";m.innerHTML=`<div class="box"><button class="x" aria-label="Close" onclick="closeModal()">✕</button>${html}</div>`;m.onclick=e=>{if(e.target===m)closeModal()};document.body.appendChild(m)}
+function closeModal(){const m=$("#modal");if(m)m.remove()}
+
+// ---------- routing (#home, #courses, #calendar, #empowerment, #apply) ----------
+const PAGES={home:pubHome,courses:pubCourses,calendar:pubCal,empowerment:pubEmp,apply:pubApply};
+function route(){
+  const [p,arg]=(location.hash.slice(1)||"home").split("/");
+  const fn=PAGES[p]||pubHome;
+  $("#pview").innerHTML=fn(arg);
+  document.querySelectorAll(".pnav .links a[data-p]").forEach(a=>a.classList.toggle("on",a.dataset.p===p));
+  closeModal();window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+
+function pubHome(){
+  return `<div class="phero"><div class="in"><span class="kicker">ZVEC College · TEVETA accredited</span><h1>Learn a skill.<br><em>Earn a living.</em></h1>
+  <p>Hands-on vocational and entrepreneurship training in Lusaka: food production, baking, pastry, culinary skills and event décor.</p>
+  <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap"><a class="btn" href="#courses">See courses available</a><a class="btn ghost" href="#apply">Apply online</a></div>
+  <div class="steps"><div><i>1</i><b>Choose a course</b>See fees, start dates and the course outline.</div><div><i>2</i><b>Apply</b>Online, or download the application form.</div><div><i>3</i><b>Get admitted</b>The college sends your admission form and student number.</div><div><i>4</i><b>Start learning</b>Come to class on your start date.</div></div></div></div>
+  <div class="psec"><span class="kicker">2027 intakes</span><h2 style="font-size:32px;font-weight:900;color:var(--deep);margin:8px 0 20px">Courses available</h2>${courseCards()}</div>
+  ${contactBlock()}`;
+}
+function pubCourses(id){
+  setTimeout(()=>{if(id&&C(id))courseDetail(id)},0);
+  return `<div class="psec"><span class="kicker">2027 intakes</span><h2 style="font-size:34px;font-weight:900;color:var(--deep);margin:8px 0 6px">Courses <span style="color:var(--teal2)">available</span></h2><p style="color:var(--muted);margin-bottom:22px">Prices and start dates follow the ZVEC College 2027 academic calendar.</p>${courseCards()}</div>${contactBlock()}`;
+}
+function courseCards(){
+  return `<div class="grid g3">${COURSES.map(c=>{const nxt=c.intakes.filter(isUpcoming);return `<div class="card course"><div class="band"></div><h3>${c.name}</h3><div class="meta"><span>⏱ ${c.dur}</span><span>🎓 ${c.level}</span>${CAPS[c.id]?`<span>👥 ${CAPS[c.id]} per class</span>`:""}</div>
+  <div class="price">${K(total(c))} <small>all-in</small></div><p>${c.desc}</p>
+  <div style="font-size:13px;color:var(--muted)">Next start: <b style="color:var(--deep)">${nxt.length?fmt(nxt[0]):"No more intakes in 2027"}</b></div>
+  <button class="btn" onclick="courseDetail('${c.id}')">Fees, dates &amp; outline</button></div>`}).join("")}</div>`;
+}
+function courseDetail(id){
+  const c=C(id),nxt=c.intakes.filter(isUpcoming);
+  modal(`<span class="kicker">${c.level} · ${c.dur}</span><h2 style="margin:6px 0 14px;color:var(--deep)">${c.name}</h2>
+  ${OUTLINES[id]?`<h3 style="font-size:15px;margin-bottom:6px">Course outline</h3>${outlineHTML(id)}`:""}<h3 style="font-size:15px;margin:16px 0 6px">Fees</h3>${feeTable(c)}${dressHTML(id)}
+  <h3 style="font-size:15px;margin:18px 0 8px">2027 start dates</h3>${nxt.map(d=>`<div class="intk"><b>${fmt(d)}</b></div>`).join("")||"<p>No more intakes this year.</p>"}
+  <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><a class="btn" href="#apply/${id}">Apply for this course</a><a class="btn ghost" href="ZVEC-College-application-form.pdf" download>Download application form (PDF)</a></div>`);
+}
+function pubCal(){
+  return `<div class="psec"><span class="kicker">2027 planner</span><h2 style="font-size:34px;font-weight:900;color:var(--deep);margin:8px 0 6px">Academic <span style="color:var(--teal2)">calendar</span></h2><p style="color:var(--muted);margin-bottom:22px">Intakes, graduations, TEVETA exams, empowerment classes and public holidays.</p>
+  <div class="card"><div class="cal-head"><button class="btn ghost small" onclick="calMonth=(calMonth+11)%12;$('#calbox').innerHTML=calBox()">←</button><h3 id="calm">${MONTHS[calMonth]} 2027</h3><button class="btn ghost small" onclick="calMonth=(calMonth+1)%12;$('#calbox').innerHTML=calBox()">→</button></div>
+  <div id="calbox">${calBox()}</div><div class="legend">${Object.keys(TAGS).map(tag).join("")}</div></div>
+  <div class="card" style="margin-top:18px"><h3>Coming up</h3><div class="list">${events().filter(e=>isUpcoming([e.m,e.d])&&e.type!=="class").slice(0,10).map(e=>`<div class="item"><div class="date"><b>${e.d}</b><small>${MONTHS[e.m].slice(0,3)}</small></div><div><div class="t">${esc(e.title)}</div>${tag(e.type)}</div></div>`).join("")}</div></div></div>`;
+}
+function calBox(){
+  const h=$("#calm");if(h)h.textContent=MONTHS[calMonth]+" 2027";
+  const first=(new Date(2027,calMonth,1).getDay()+6)%7,days=new Date(2027,calMonth+1,0).getDate(),ev=events().filter(e=>e.m===calMonth);
+  let s=`<div class="cal">${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>`<div class="dow">${d}</div>`).join("")}`;
+  for(let i=0;i<first;i++)s+=`<div class="day empty"></div>`;
+  for(let d=1;d<=days;d++)s+=`<div class="day"><span class="d">${d}</span>${ev.filter(e=>e.d===d).map(e=>`<span class="ev ${TAGS[e.type][1]}" title="${esc(e.title)}">${esc(e.title)}</span>`).join("")}</div>`;
+  return s+"</div>";
+}
+function pubEmp(){
+  return `<div class="psec"><span class="kicker">Open to everyone</span><h2 style="font-size:34px;font-weight:900;color:var(--deep);margin:8px 0 6px">Empowerment <span style="color:var(--teal2)">courses</span></h2><p style="color:var(--muted);margin-bottom:22px">Special classes the college runs throughout the year.</p>
+  <div class="grid g3">${DEFAULT_EMP.map(c=>`<div class="card course emp"><div class="band"></div><span class="tag t-empower">✨ Empowerment</span><h3>${esc(c.name)}</h3><div class="meta"><span>📅 ${esc(c.when)}</span></div><p>${esc(c.desc)}</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent("Hello ZVEC College, I'm interested in: "+c.name+" ("+c.when+").")}">I'm interested</a></div>`).join("")}</div></div>`;
+}
+
+// ---------- online application -> WhatsApp ----------
+const F=(id,label,attrs="")=>`<div><label for="${id}">${label}</label><input id="${id}" ${attrs}></div>`;
+function pubApply(id){
+  const c0=C(id)||COURSES[0];
+  return `<div class="psec" style="max-width:820px"><span class="kicker">Admissions 2027</span><h2 style="font-size:34px;font-weight:900;color:var(--deep);margin:8px 0 6px">Apply <span style="color:var(--teal2)">online</span></h2>
+  <p style="color:var(--muted);margin-bottom:8px">Fill in the form and press <b>Send application on WhatsApp</b>. WhatsApp opens with your details ready to send to the college admissions line, <b>0979 665 300</b>. Then attach clear photos of the <b>front and back of your NRC</b> in the same chat.</p>
+  <p style="color:var(--muted);margin-bottom:20px">Prefer paper? <a href="ZVEC-College-application-form.pdf" download style="color:var(--navy);font-weight:700">Download the application form (PDF)</a>, fill it in and bring it to the college.</p>
+  <form class="card form" id="appForm" onsubmit="return sendApp(event)">
+   <h3>Course</h3>
+   <div class="grid g2"><div><label for="aCourse">Course</label><select id="aCourse" onchange="fillIntakes()">${COURSES.map(c=>`<option value="${c.id}" ${c.id===c0.id?"selected":""}>${c.name}</option>`).join("")}</select></div>
+   <div><label for="aIntake">Start date</label><select id="aIntake"></select></div></div>
+   <h3 style="margin-top:10px">Personal details</h3>
+   <div class="grid g2">${F("aName","Full name (as on NRC) *",'required autocomplete="name"')}${F("aNrc","NRC number *",'required placeholder="e.g. 123456/10/1"')}
+   ${F("aDob","Date of birth *",'type="date" required')}<div><label for="aSex">Sex *</label><select id="aSex" required><option value="">Choose</option><option>Female</option><option>Male</option></select></div>
+   ${F("aNat","Nationality",'value="Zambian"')}${F("aPhone","Phone number (WhatsApp) *",'type="tel" required placeholder="e.g. 0977 123 456"')}
+   ${F("aEmail","Email (optional)",'type="email"')}${F("aAddr","Residential address *","required")}</div>
+   <h3 style="margin-top:10px">Education</h3>
+   <div class="grid g2"><div><label for="aEdu">Highest level of education *</label><select id="aEdu" required><option value="">Choose</option><option>Grade 7</option><option>Grade 9</option><option>Grade 12 (School Certificate)</option><option>Certificate</option><option>Diploma</option><option>Degree</option><option>Other</option></select></div>${F("aSchool","School / institution last attended")}</div>
+   <h3 style="margin-top:10px">Next of kin / guardian</h3>
+   <div class="grid g2">${F("aKin","Full name *","required")}${F("aKinRel","Relationship","")}${F("aKinPhone","Phone number *",'type="tel" required')}</div>
+   <h3 style="margin-top:10px">Anything else</h3>
+   <div class="grid g2"><div><label for="aHeard">How did you hear about us?</label><select id="aHeard"><option value="">Choose</option><option>Facebook</option><option>WhatsApp</option><option>Friend or family</option><option>Radio / TV</option><option>Poster</option><option>Other</option></select></div>
+   <div><label for="aNote">Notes or questions</label><input id="aNote"></div></div>
+   <label style="text-transform:none;letter-spacing:0;font-weight:500;font-size:14px;display:flex;gap:10px;align-items:flex-start;margin-top:6px"><input type="checkbox" id="aOk" required style="width:auto;margin-top:4px"> I confirm these details are true. I will send photos of the front and back of my NRC on WhatsApp.</label>
+   <div id="aFees" style="font-size:14px;color:var(--muted)"></div>
+   <button class="btn" type="submit" style="justify-self:start;padding:13px 24px">Send application on WhatsApp</button>
+  </form></div>${contactBlock()}`;
+}
+function fillIntakes(){
+  const c=C($("#aCourse").value),nxt=c.intakes.filter(isUpcoming);
+  $("#aIntake").innerHTML=nxt.length?nxt.map(d=>`<option>${fmt(d)}</option>`).join(""):`<option value="">No more intakes in 2027</option>`;
+  $("#aFees").innerHTML=`Total fees: <b style="color:var(--deep)">${K(total(c))}</b>${c.appFee?` · Application fee ${K(c.appFee)} (non-refundable)`:""}. ${DRESS(c.id)}`;
+}
+function sendApp(e){
+  e.preventDefault();
+  const v=id=>($("#"+id).value||"").trim(),c=C(v("aCourse"));
+  if(!v("aIntake"))return toast("This course has no more start dates in 2027"),false;
+  const lines=["*ZVEC College online application*","",
+   "Course: "+c.name,"Start date: "+v("aIntake"),"",
+   "Full name: "+v("aName"),"NRC: "+v("aNrc"),"Date of birth: "+v("aDob"),"Sex: "+v("aSex"),"Nationality: "+v("aNat"),
+   "Phone: "+v("aPhone"),"Email: "+(v("aEmail")||"-"),"Address: "+v("aAddr"),"",
+   "Education: "+v("aEdu")+(v("aSchool")?" ("+v("aSchool")+")":""),"",
+   "Next of kin: "+v("aKin")+(v("aKinRel")?" ("+v("aKinRel")+")":"")+", "+v("aKinPhone"),"",
+   "Heard about us: "+(v("aHeard")||"-"),"Notes: "+(v("aNote")||"-"),"",
+   "I will attach photos of the front and back of my NRC."];
+  const url=`https://wa.me/${WA}?text=${encodeURIComponent(lines.join("\n"))}`;
+  window.open(url,"_blank","noopener");
+  modal(`<h2 style="color:var(--deep);margin-bottom:10px">Almost done 🎉</h2><p>WhatsApp should now be open with your application. <b>Press send</b>, then attach photos of the <b>front and back of your NRC</b> in the same chat.</p>
+  <p style="margin-top:10px">${c.appFee?`Please pay the <b>${K(c.appFee)} non-refundable application fee</b> at the college. `:""}Once you're admitted, the college gives you your <b>admission form</b> and <b>student number</b>.</p>
+  <p style="margin-top:10px;font-size:14px;color:var(--muted)">WhatsApp didn't open? <a href="${url}" target="_blank" rel="noopener" style="color:var(--navy);font-weight:700">Tap here</a>, or call 0979 665 300.</p>`);
+  return false;
+}
+function contactBlock(){
+  return `<div class="psec" style="padding-top:0"><div class="hero" style="margin:0"><div><h3>Questions about a course?</h3><p>Call or WhatsApp the college on <b>0979 665 300</b>, or email <a style="color:var(--teal)" href="mailto:zveccollege@zvecgroup.org">zveccollege@zvecgroup.org</a>.</p></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${WA}">WhatsApp us</a><a class="btn ghost" href="tel:+260979665300">Call</a></div></div></div>`;
+}
+route();
+new MutationObserver(()=>{if($("#aCourse")&&!$("#aIntake").options.length)fillIntakes()}).observe($("#pview"),{childList:true});
+if($("#aCourse"))fillIntakes();
+
+</script>
+</body>
+</html>
