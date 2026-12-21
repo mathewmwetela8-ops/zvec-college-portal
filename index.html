@@ -434,7 +434,7 @@ async function rpc(fn,args){
   try{r=await fetch(DB.url.replace(/\/$/,"")+"/rest/v1/rpc/"+fn,{method:"POST",headers:h,body:JSON.stringify(args||{})})}
   catch(e){throw new Error("No connection. Check your internet and try again.")}
   const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
-  if(!r.ok){const m=(j&&(j.message||j.hint))||"Something went wrong. Please try again.";if(/admin session/.test(m)){sessionStorage.removeItem("zvecAdmin");setTimeout(()=>location.hash="#login/admin",50)}throw new Error(m)}
+  if(!r.ok){const m=j&&/^PGRST20[25]$/.test(j.code)?"Sign-in is being set up. Please check back soon.":(j&&(j.message||j.hint))||"Something went wrong. Please try again.";if(/admin session/.test(m)){sessionStorage.removeItem("zvecAdmin");setTimeout(()=>location.hash="#login/admin",50)}throw new Error(m)}
   if(j&&j.error)throw new Error(j.error);
   return j;
 }
