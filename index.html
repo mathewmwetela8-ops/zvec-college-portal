@@ -160,6 +160,18 @@ td input{padding:6px 8px;width:80px}
 .mtop{display:none}
 @media(max-width:860px){#app{grid-template-columns:1fr}aside{position:fixed;inset:0 30% 0 0;z-index:40;transform:translateX(-100%);transition:transform .3s;height:100%}aside.open{transform:none}.mtop{display:flex;align-items:center;gap:10px;margin-bottom:14px}.mtop button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 12px}.day{min-height:64px;font-size:9px}.tt{grid-template-columns:70px repeat(5,minmax(90px,1fr));overflow-x:auto}}
 
+.pnav .links a.glossy{position:relative;overflow:hidden;color:#fff;font-weight:800;background:linear-gradient(135deg,#1E6FB0 0%,var(--navy) 45%,#0B3357 100%);border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 18px -6px rgba(58,214,176,.7)}
+.pnav .links a.glossy::before{content:"";position:absolute;left:0;right:0;top:0;height:50%;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,.05));border-radius:999px 999px 40% 40%;pointer-events:none}
+.pnav .links a.glossy::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 3.2s infinite}
+.pnav .links a.glossy.on,.pnav .links a.glossy:hover{background:linear-gradient(135deg,var(--teal),var(--teal2));color:var(--deeper)}
+@keyframes shine{0%{left:-60%}55%,100%{left:130%}}
+.loginwrap{min-height:calc(100vh - 140px);display:grid;place-items:center;padding:30px 16px;background:radial-gradient(1000px 600px at 85% 0%,rgba(58,214,176,.25),transparent 60%),linear-gradient(180deg,var(--deep),var(--deeper));color:#fff}
+.roles.r2{grid-template-columns:1fr 1fr}.roles a{display:block;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:14px;padding:12px 6px;font-weight:600;text-decoration:none}.roles a.on{background:var(--teal);color:var(--deeper);border-color:var(--teal)}
+.login-card form .btn{width:100%}
+.admtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}.admtabs a{padding:9px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--navy);font-weight:700;font-size:14px;text-decoration:none}.admtabs a.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.bars{display:flex;align-items:flex-end;gap:3px;height:140px;margin-top:8px}.bars div{flex:1;height:100%;display:flex;align-items:flex-end;background:var(--paper);border-radius:4px}.bars i{display:block;width:100%;min-height:2px;border-radius:4px;background:linear-gradient(180deg,var(--teal),var(--navy))}
+.lbl{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+
 a.btn{text-decoration:none;display:inline-block}
 .pnav .links a.on:not(.btn){background:rgba(58,214,176,.18);color:#fff}
 .pnav a.brandlink{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
@@ -172,12 +184,13 @@ footer a{color:var(--teal)}
 <section id="public">
   <div class="pnav"><div class="in">
     <a class="brandlink" href="#home"><img src="logo.jpg" alt="ZVEC College logo"><div><b>ZVEC College Portal</b><small>Zambia Vocational &amp; Entrepreneurship College</small></div></a>
-    <div class="links"><a data-p="home" href="#home">Home</a><a data-p="courses" href="#courses">Courses</a><a data-p="calendar" href="#calendar">Calendar</a><a data-p="empowerment" href="#empowerment">Empowerment</a><a data-p="apply" href="#apply" class="btn small" style="color:var(--deeper)">Apply</a></div>
+    <div class="links"><a data-p="home" href="#home">Home</a><a data-p="courses" href="#courses">Courses</a><a data-p="calendar" href="#calendar">Calendar</a><a data-p="empowerment" href="#empowerment">Empowerment</a><a data-p="apply" href="#apply" class="btn small" style="color:var(--deeper)">Apply</a><a data-p="login" href="#login" class="glossy">🎓 Student login</a></div>
   </div></div>
   <div id="pview"></div>
 </section>
-<footer>© ZVEC College, part of the <a href="https://www.zvecgroup.org">ZVEC Group</a> · 0979 665 300 · <a href="mailto:zveccollege@zvecgroup.org">zveccollege@zvecgroup.org</a></footer>
+<footer>© ZVEC College, part of the <a href="https://www.zvecgroup.org">ZVEC Group</a> · 0979 665 300 · <a href="mailto:zveccollege@zvecgroup.org">zveccollege@zvecgroup.org</a> · <a href="#login/admin">Admin login</a></footer>
 <div class="toast" id="toast"></div>
+<script src="config.js"></script>
 <script src="jspdf.umd.min.js"></script>
 <script>
 const $=s=>document.querySelector(s);
@@ -264,6 +277,7 @@ function route(){
   $("#pview").innerHTML=fn(arg);
   document.querySelectorAll(".pnav .links a[data-p]").forEach(a=>a.classList.toggle("on",a.dataset.p===p));
   closeModal();window.scrollTo(0,0);
+  if(typeof logVisit==="function")logVisit(p in PAGES?p:"home");
 }
 window.addEventListener("hashchange",route);
 
@@ -389,6 +403,7 @@ function sendApp(e){
    edu:v("aEdu"),school:v("aSchool"),kin:v("aKin"),kinRel:v("aKinRel"),kinPhone:v("aKinPhone"),heard:v("aHeard"),note:v("aNote")};
   const fname=`ZVEC-application-${A.name.replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"")||"applicant"}-${A.ref}.pdf`;
   const blob=buildPdf(A).output("blob");
+  if(typeof saveApplication==="function")saveApplication(A,c,{full_name:A.name,phone:A.phone,nrc:A.nrc,email:A.email,dob:v("aDob"),sex:A.sex,address:A.addr,kin_name:A.kin,kin_phone:A.kinPhone});
   LAST={file:new File([blob],fname,{type:"application/pdf"}),blob,fname,A,
    wa:`https://wa.me/${WA}?text=${encodeURIComponent(`Hello ZVEC College, I have applied online.\nName: ${A.name}\nCourse: ${A.course} (${A.intake})\nReference: ${A.ref}\nMy application form (PDF) and NRC photos follow.`)}`};
   const canShare=navigator.canShare&&navigator.canShare({files:[LAST.file]});
@@ -405,9 +420,224 @@ function contactBlock(){
   return `<div class="psec" style="padding-top:0"><div class="hero" style="margin:0"><div><h3>Questions about a course?</h3><p>Call or WhatsApp the college on <b>0979 665 300</b>, or email <a style="color:var(--teal)" href="mailto:zveccollege@zvecgroup.org">zveccollege@zvecgroup.org</a>.</p></div>
   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${WA}">WhatsApp us</a><a class="btn ghost" href="tel:+260979665300">Call</a></div></div></div>`;
 }
-route();
 new MutationObserver(()=>{if($("#aCourse")&&!$("#aIntake").options.length)fillIntakes()}).observe($("#pview"),{childList:true});
 if($("#aCourse"))fillIntakes();
+
+// ================= ZVEC College Portal: student + admin sign-in (Supabase) =================
+const DB=window.ZVEC_DB||{};
+const DB_ON=!!(DB.url&&DB.key);
+async function rpc(fn,args){
+  if(!DB_ON)throw new Error("Sign-in is being set up. Please check back soon.");
+  const h={"Content-Type":"application/json",apikey:DB.key};
+  if(DB.key.startsWith("eyJ"))h.Authorization="Bearer "+DB.key;
+  let r;
+  try{r=await fetch(DB.url.replace(/\/$/,"")+"/rest/v1/rpc/"+fn,{method:"POST",headers:h,body:JSON.stringify(args||{})})}
+  catch(e){throw new Error("No connection. Check your internet and try again.")}
+  const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
+  if(!r.ok){const m=(j&&(j.message||j.hint))||"Something went wrong. Please try again.";if(/admin session/.test(m)){sessionStorage.removeItem("zvecAdmin");setTimeout(()=>location.hash="#login/admin",50)}throw new Error(m)}
+  if(j&&j.error)throw new Error(j.error);
+  return j;
+}
+const iso=([m,d])=>`2027-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+const fromIso=s=>{const [y,m,d]=s.split("-").map(Number);return `${d} ${MONTHS[m-1].slice(0,3)} ${y}`};
+const firstName=n=>String(n).trim().split(/\s+/)[0];
+const cname=id=>(C(id)||{name:id}).name;
+
+// ---------- visitor stats (anonymous) ----------
+const VID=(()=>{let v=localStorage.getItem("zvecVid");if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("zvecVid",v)}return v})();
+const seen=new Set();
+function logVisit(page){
+  if(!DB_ON||seen.has(page)||page==="admin"||page==="student")return;seen.add(page);
+  let ref="";try{const u=new URL(document.referrer);if(u.host&&u.host!==location.host)ref=u.host.replace(/^www\.|^l\.|^m\./,"")}catch(e){}
+  rpc("log_visit",{p_page:page,p_visitor:VID,p_referrer:ref,p_device:/Mobi|Android|iPhone/i.test(navigator.userAgent)?"phone":"desktop"}).catch(()=>{});
+}
+function saveApplication(A,c,extra){
+  if(!DB_ON)return;
+  const d=c.intakes.find(x=>fmt(x)===A.intake);
+  rpc("submit_application",{p:{...extra,ref:A.ref,course_id:c.id,intake:d?iso(d):"",course:A.course,nationality:A.nat,education:A.edu,school:A.school,kin_relationship:A.kinRel,heard:A.heard,notes:A.note}}).catch(()=>{});
+}
+
+// ---------- sign-in page ----------
+function pubLogin(which){
+  const adm=which==="admin";
+  if(adm&&sessionStorage.getItem("zvecAdmin")){setTimeout(()=>location.hash="#admin",0);return ""}
+  if(!adm&&sessionStorage.getItem("zvecStudent")){setTimeout(()=>location.hash="#student",0);return ""}
+  if(adm)setTimeout(()=>{if(DB_ON)rpc("admin_has_password").then(has=>{if(!has&&$("#admHint"))$("#admHint").innerHTML="<b>First sign-in:</b> the password you type now becomes the admin password (at least 8 characters). Keep it safe."}).catch(()=>{})},0);
+  return `<div class="loginwrap"><div class="login-card">
+   <img src="logo-hd.jpg" alt="ZVEC College logo"><h1>${adm?"Admin login":"Student login"}</h1><p>ZVEC College Portal</p>
+   <div class="roles r2"><a href="#login" class="${adm?"":"on"}">🎓 Student</a><a href="#login/admin" class="${adm?"on":""}">🛠️ Admin</a></div>
+   ${DB_ON?"":`<div class="err" style="color:#FFE3A3">Sign-in is being set up. Please check back soon.</div>`}
+   <form onsubmit="return ${adm?"doAdminLogin":"doStudentLogin"}(event)">
+   ${adm?`<div class="pw"><input type="password" id="lPass" placeholder="Admin password" autocomplete="current-password" required><button type="button" onclick="eye(this)">👁 Show</button></div>`
+        :`<input id="lName" placeholder="Your name, as on your admission form" autocomplete="name" required>
+          <div class="pw"><input type="password" id="lNo" placeholder="Student number, e.g. 01/2027" required inputmode="text"><button type="button" onclick="eye(this)">👁 Show</button></div>`}
+   <button class="btn" id="lBtn" type="submit">Sign in</button></form>
+   <div class="err" id="lErr"></div>
+   <div class="proto-note" id="admHint">${adm?"For college staff only.":"Your student number is on your admission form. Not a student yet? <a href='#apply' style='color:var(--teal)'>Apply online</a>"}</div>
+   <div class="proto-note"><a href="#home" style="color:#9FB8CA">← Back to college home</a></div>
+  </div></div>`;
+}
+function eye(b){const i=b.previousElementSibling,h=i.type==="password";i.type=h?"text":"password";b.textContent=h?"🙈 Hide":"👁 Show"}
+async function busy(fn){const b=$("#lBtn");b.disabled=true;b.textContent="Signing in…";$("#lErr").textContent="";
+  try{await fn()}catch(e){$("#lErr").textContent=e.message}finally{if($("#lBtn")){b.disabled=false;b.textContent="Sign in"}}}
+function doStudentLogin(e){e.preventDefault();busy(async()=>{const s=await rpc("student_login",{p_name:$("#lName").value,p_no:$("#lNo").value});sessionStorage.setItem("zvecStudent",JSON.stringify(s));location.hash="#student"});return false}
+function doAdminLogin(e){e.preventDefault();busy(async()=>{const r=await rpc("admin_login",{p_pass:$("#lPass").value});sessionStorage.setItem("zvecAdmin",r.token);location.hash="#admin"});return false}
+
+// ---------- student page ----------
+const endDate=(id,d)=>{const t=new Date(2027,d[0],d[1]);const add={BK:4,PS:4,ED:4,CE:11,PCS:25}[id];if(add){t.setDate(t.getDate()+add)}else t.setMonth(t.getMonth()+3);return t};
+function pubStudent(){
+  const s=JSON.parse(sessionStorage.getItem("zvecStudent")||"null");
+  if(!s){setTimeout(()=>location.hash="#login",0);return ""}
+  const ids=[...new Set(s.enrolments.map(e=>e.course_id))];
+  const up=events().filter(e=>isUpcoming([e.m,e.d])&&e.type!=="class"&&(e.type==="holiday"||ids.some(id=>e.title.toLowerCase().includes(cname(id).toLowerCase().split(" (")[0].toLowerCase())))).slice(0,8);
+  return `<div class="phero" style="padding:44px 20px 60px"><div class="in"><span class="kicker">Student · ${esc(s.student_no)}</span><h1 style="font-size:clamp(30px,4vw,46px)">Hello, <em>${esc(firstName(s.full_name))}</em> 👋</h1>
+   <p>Welcome to your ZVEC College portal. Here are your courses, start dates, fees and what to bring.</p>
+   <div style="margin-top:18px"><button class="btn ghost small" onclick="sessionStorage.removeItem('zvecStudent');location.hash='#home'">Sign out</button></div></div></div>
+  <div class="psec">
+   ${s.enrolments.length?"":`<div class="card"><p>You aren't enrolled on a course yet. Please contact the college office on 0979 665 300.</p></div>`}
+   <div class="grid g2">${s.enrolments.map(e=>{const c=C(e.course_id),[y,m,d]=e.intake.split("-").map(Number),en=endDate(e.course_id,[m-1,d]);if(!c)return "";
+     return `<div class="card course"><div class="band"></div><span class="kicker">${c.level} · ${c.dur}</span><h3 style="font-size:22px">${c.name}</h3>
+     <div class="grid g2" style="gap:10px"><div class="item">${'<div class="date"><b>'+d+'</b><small>'+MONTHS[m-1].slice(0,3)+'</small></div>'}<div><div class="t">Start date</div><div class="m">${fromIso(e.intake)}</div></div></div>
+     <div class="item"><div class="date"><b>${en.getDate()}</b><small>${MONTHS[en.getMonth()].slice(0,3)}</small></div><div><div class="t">Expected to finish</div><div class="m">${en.getDate()} ${MONTHS[en.getMonth()]} ${en.getFullYear()}</div></div></div></div>
+     <h4 style="margin-top:8px;color:var(--deep)">Fees</h4>${feeTable(c)}${dressHTML(c.id)}
+     ${OUTLINES[c.id]?`<details style="margin-top:6px"><summary style="cursor:pointer;font-weight:700;color:var(--navy)">Course outline</summary>${outlineHTML(c.id)}</details>`:""}</div>`}).join("")}</div>
+   <div class="grid g2" style="margin-top:18px"><div class="card"><h3>Coming up for you</h3><div class="list">${up.map(e=>`<div class="item"><div class="date"><b>${e.d}</b><small>${MONTHS[e.m].slice(0,3)}</small></div><div><div class="t">${esc(e.title)}</div>${tag(e.type)}</div></div>`).join("")||"<p>No upcoming dates.</p>"}</div><div style="margin-top:12px"><a class="btn ghost small" href="#calendar">Full 2027 calendar →</a></div></div>
+   <div class="card"><h3>Your details</h3><table class="fees"><tr><td>Name</td><td>${esc(s.full_name)}</td></tr><tr><td>Student number</td><td>${esc(s.student_no)}</td></tr>${s.phone?`<tr><td>Phone</td><td>${esc(s.phone)}</td></tr>`:""}</table>
+   <p style="font-size:13px;color:var(--muted);margin-top:12px">Something wrong? Call or WhatsApp the college office on <b>0979 665 300</b>.</p><p style="font-size:13px;color:var(--muted)">Results will appear here once the college publishes them.</p></div></div>
+  </div>`;
+}
+
+// ---------- admin ----------
+const TOK=()=>sessionStorage.getItem("zvecAdmin");
+const ADM_TABS=[["overview","📊","Overview"],["students","🎓","Students"],["applications","📝","Applications"],["calendar","📅","Class calendar"],["reports","📈","Reports"],["settings","⚙️","Password"]];
+let ADM={};
+function pubAdmin(tab){
+  if(!TOK()){setTimeout(()=>location.hash="#login/admin",0);return ""}
+  tab=tab||"overview";
+  setTimeout(()=>loadAdmin(tab),0);
+  return `<div class="psec" style="padding-top:28px"><div class="top"><div><span class="kicker">ZVEC College Portal · Admin</span><h2>${ADM_TABS.find(t=>t[0]===tab)?.[2]||"Admin"}</h2></div>
+   <button class="btn ghost small" onclick="rpc('admin_logout',{p_token:TOK()}).catch(()=>{});sessionStorage.removeItem('zvecAdmin');location.hash='#home'">Sign out</button></div>
+   <div class="admtabs">${ADM_TABS.map(([k,i,l])=>`<a href="#admin/${k}" class="${k===tab?"on":""}">${i} ${l}</a>`).join("")}</div>
+   <div id="adm"><div class="card"><p style="color:var(--muted)">Loading…</p></div></div></div>`;
+}
+async function loadAdmin(tab){
+  const box=$("#adm");if(!box)return;
+  try{
+    if(tab==="overview"){ADM.dash=await rpc("admin_dashboard",{p_token:TOK()});box.innerHTML=admOverview()}
+    else if(tab==="students"){ADM.students=await rpc("admin_students",{p_token:TOK()});box.innerHTML=admStudents()}
+    else if(tab==="applications"){ADM.apps=await rpc("admin_applications",{p_token:TOK()});box.innerHTML=admApps()}
+    else if(tab==="calendar"){ADM.dash=await rpc("admin_dashboard",{p_token:TOK()});box.innerHTML=admCal()}
+    else if(tab==="reports"){ADM.students=await rpc("admin_students",{p_token:TOK()});box.innerHTML=admReports()}
+    else if(tab==="settings"){box.innerHTML=admSettings()}
+  }catch(e){box.innerHTML=`<div class="card"><p style="color:#B3302B">${esc(e.message)}</p></div>`}
+}
+const stat=(cls,n,l)=>`<div class="card stat ${cls}"><span class="n">${n}</span><span class="l">${l}</span></div>`;
+function admOverview(){
+  const d=ADM.dash,max=Math.max(1,...d.by_day.map(x=>x.visits));
+  return `<div class="grid g4">${stat("s1",d.visits_today,`Visits today · ${d.visitors_today} people`)}${stat("s2",d.visitors_30d,"Visitors, last 30 days")}${stat("s3",d.apps_pending,`Applications waiting · ${d.apps_total} in total`)}${stat("s4",d.students,`Students · ${d.enrolments} course places`)}</div>
+  <div class="grid g2" style="margin-top:18px">
+   <div class="card"><h3>Site visits, last 30 days</h3><div class="bars">${d.by_day.map(x=>`<div title="${fromIso(x.day)}: ${x.visits} visits"><i style="height:${Math.round(x.visits/max*100)}%"></i></div>`).join("")}</div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px"><span>${fromIso(d.by_day[0].day)}</span><span>Today</span></div>
+    <p style="font-size:13px;color:var(--muted);margin-top:10px">${d.visits_30d} visits in 30 days · ${d.visits_total} since launch · ${d.visits_30d?Math.round(d.mobile_30d/d.visits_30d*100):0}% on phones</p></div>
+   <div class="card"><h3>Most viewed pages (30 days)</h3><table class="fees">${d.pages.map(p=>`<tr><td>${esc(p.page)}</td><td>${p.n}</td></tr>`).join("")||"<tr><td>No visits yet</td><td></td></tr>"}</table>
+    <h3 style="margin-top:16px">Where visitors came from</h3><table class="fees">${d.sources.map(p=>`<tr><td>${esc(p.src)}</td><td>${p.n}</td></tr>`).join("")||"<tr><td>No visits yet</td><td></td></tr>"}</table></div></div>
+  <div class="card" style="margin-top:18px"><h3>Next classes</h3>${admClassList(6)}</div>`;
+}
+function classRows(){
+  const counts={};(ADM.dash?.classes||[]).forEach(x=>counts[x.course_id+"|"+x.intake]=x.n);
+  const rows=[];COURSES.forEach(c=>c.intakes.forEach(d=>rows.push({c,d,iso:iso(d),n:counts[c.id+"|"+iso(d)]||0})));
+  return rows.sort((a,b)=>a.iso<b.iso?-1:a.iso>b.iso?1:0);
+}
+function admClassList(limit){
+  const rows=classRows().filter(r=>isUpcoming(r.d)).slice(0,limit||999);
+  return `<table><tr><th>Start</th><th>Course</th><th>Enrolled</th></tr>${rows.map(r=>{const cap=CAPS[r.c.id],cls=r.n>=cap+5?"seat-closed":r.n>=cap?"seat-over":"seat-ok";
+   return `<tr><td>${fmt(r.d)}</td><td>${r.c.name}</td><td><span class="seats ${cls}">${r.n} / ${cap}</span></td></tr>`}).join("")}</table>`;
+}
+let admMonth=NOW.getFullYear()===2027?NOW.getMonth():0;
+function admCal(){
+  const counts={};ADM.dash.classes.forEach(x=>counts[x.course_id+"|"+x.intake]=x.n);
+  const first=(new Date(2027,admMonth,1).getDay()+6)%7,days=new Date(2027,admMonth+1,0).getDate();
+  let g=`<div class="cal">${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>`<div class="dow">${d}</div>`).join("")}`;
+  for(let i=0;i<first;i++)g+=`<div class="day empty"></div>`;
+  for(let d=1;d<=days;d++){
+    const starts=COURSES.filter(c=>c.intakes.some(x=>x[0]===admMonth&&x[1]===d));
+    const ev=events().filter(e=>e.m===admMonth&&e.d===d&&e.type!=="intake"&&e.type!=="class");
+    g+=`<div class="day"><span class="d">${d}</span>${starts.map(c=>`<span class="ev t-intake" title="${c.name}">▶ ${c.name}: ${counts[c.id+"|"+iso([admMonth,d])]||0}/${CAPS[c.id]}</span>`).join("")}${ev.map(e=>`<span class="ev ${TAGS[e.type][1]}" title="${esc(e.title)}">${esc(e.title)}</span>`).join("")}</div>`;
+  }
+  return `<div class="card"><div class="cal-head"><button class="btn ghost small" onclick="admMonth=(admMonth+11)%12;$('#adm').innerHTML=admCal()">←</button><h3>${MONTHS[admMonth]} 2027</h3><button class="btn ghost small" onclick="admMonth=(admMonth+1)%12;$('#adm').innerHTML=admCal()">→</button></div>${g}</div>
+   <p style="font-size:13px;color:var(--muted);margin:8px 0 14px">▶ marks a class start, with students enrolled / class limit. This calendar fills in by itself as students are registered.</p></div>
+   <div class="card"><h3>All 2027 classes</h3>${admClassList()}</div>`;
+}
+const courseOpts=sel=>COURSES.map(c=>`<option value="${c.id}" ${c.id===sel?"selected":""}>${c.name}</option>`).join("");
+const intakeOpts=id=>C(id).intakes.map(d=>`<option value="${iso(d)}">${fmt(d)}</option>`).join("");
+function admStudents(){
+  const L=ADM.students;
+  return `<div class="card"><h3>Register a student</h3><form class="form" onsubmit="return admRegister(event)">
+   <div class="grid g3" style="gap:10px"><div><label>Full name *</label><input id="rName" required></div><div><label>Phone</label><input id="rPhone" type="tel"></div><div><label>NRC number</label><input id="rNrc"></div>
+   <div><label>Course *</label><select id="rCourse" onchange="$('#rIntake').innerHTML=intakeOpts(this.value)">${courseOpts("FP")}</select></div><div><label>Start date *</label><select id="rIntake">${intakeOpts("FP")}</select></div>
+   <div style="align-self:end"><button class="btn" type="submit" style="width:100%">Register student</button></div></div></form>
+   <p style="font-size:13px;color:var(--muted);margin-top:8px">The next student number is given automatically (01/2027, 02/2027 …). To add a second course for an existing student, use “+ Course” on their row so they keep the same number.</p></div>
+  <div class="card" style="margin-top:18px"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px"><h3 style="margin:0">All students (${L.length})</h3><input id="sFind" placeholder="Search name or number" oninput="admFilter()" style="max-width:260px;margin-left:auto"><button class="btn ghost small" onclick="exportStudents()">⬇ Excel</button></div>
+   <div style="overflow-x:auto"><table id="sTable"><tr><th>No.</th><th>Name</th><th>Phone</th><th>Courses</th><th></th></tr>${L.map(s=>`<tr data-q="${esc((s.student_no+" "+s.full_name).toLowerCase())}"><td><b>${esc(s.student_no)}</b></td><td>${esc(s.full_name)}</td><td>${esc(s.phone||"")}</td>
+    <td>${s.enrolments.map(e=>`<span class="tag t-intake" style="margin:2px">${cname(e.course_id)} · ${fromIso(e.intake)} <a title="Remove" style="cursor:pointer;color:#B3302B" onclick="admUnenrol(${e.id},'${esc(s.full_name).replace(/'/g,"")}')">✕</a></span>`).join(" ")||"-"}</td>
+    <td style="white-space:nowrap"><button class="btn ghost small" onclick="admAddCourse('${esc(s.student_no)}')">+ Course</button> <button class="btn ghost small" onclick='admLetter(${JSON.stringify(s.student_no)})'>Admission form</button></td></tr>`).join("")}</table></div></div>`;
+}
+function admFilter(){const q=$("#sFind").value.toLowerCase().trim();document.querySelectorAll("#sTable tr[data-q]").forEach(r=>r.style.display=r.dataset.q.includes(q)?"":"none")}
+async function admRegister(e){e.preventDefault();try{const s=await rpc("admin_register_student",{p_token:TOK(),p:{full_name:$("#rName").value,phone:$("#rPhone").value,nrc:$("#rNrc").value,course_id:$("#rCourse").value,intake:$("#rIntake").value}});
+  toast("Registered: "+s.student_no);await loadAdmin("students");admLetter(s.student_no)}catch(err){toast(err.message)}return false}
+function admAddCourse(no){modal(`<h2 style="color:var(--deep);margin-bottom:12px">Add a course for ${esc(no)}</h2><div class="form"><label>Course</label><select id="aaC" onchange="$('#aaI').innerHTML=intakeOpts(this.value)">${courseOpts("BK")}</select><label>Start date</label><select id="aaI">${intakeOpts("BK")}</select>
+  <button class="btn" onclick="admAddCourseGo('${esc(no)}')">Add course</button></div>`)}
+async function admAddCourseGo(no){try{await rpc("admin_add_enrolment",{p_token:TOK(),p_no:no,p_course:$("#aaC").value,p_intake:$("#aaI").value});closeModal();toast("Course added");loadAdmin("students")}catch(e){toast(e.message)}}
+async function admUnenrol(id,name){if(!confirmBox(`Remove this course from ${name}?`))return;try{await rpc("admin_remove_enrolment",{p_token:TOK(),p_id:id});toast("Removed");loadAdmin("students")}catch(e){toast(e.message)}}
+function confirmBox(t){return window.confirm(t)}
+function admLetter(no){
+  const s=(ADM.students||[]).find(x=>x.student_no===no);if(!s)return;
+  modal(`<div class="letter"><div class="lh"><img src="logo-hd.jpg" alt=""><div><b>ZVEC College</b><br><small>Zambia Vocational &amp; Entrepreneurship College · 0979 665 300</small></div></div>
+   <h3 style="color:var(--deep)">Admission form</h3><p style="margin:8px 0">This is to confirm that <b>${esc(s.full_name)}</b> has been admitted to ZVEC College.</p>
+   <p>Student number: <span class="bignum">${esc(s.student_no)}</span></p>
+   <table class="fees" style="margin-top:12px">${s.enrolments.map(e=>{const c=C(e.course_id);return c?`<tr><td><b>${c.name}</b><br><small>Starts ${fromIso(e.intake)} · ${c.dur}</small></td><td>${K(total(c))}</td></tr>`:""}).join("")}</table>
+   <p style="font-size:13px;margin-top:12px"><b>Sign in to the student portal</b> at college.zvecgroup.org with your name and student number.</p>
+   ${[...new Set(s.enrolments.map(e=>e.course_id))].map(id=>dressHTML(id)).join("")}</div>
+   <div class="noprint" style="margin-top:14px"><button class="btn" onclick="window.print()">Print / save as PDF</button></div>`);
+}
+function admApps(){
+  const L=ADM.apps,pend=L.filter(a=>a.status==="pending");
+  const row=a=>`<tr><td>${new Date(a.created_at).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}</td><td><b>${esc(a.full_name)}</b><br><small>${esc(a.phone||"")} · ${esc(a.ref)}</small></td><td>${cname(a.course_id||"")}<br><small>${a.intake?fromIso(a.intake):""}</small></td>
+   <td>${a.status==="pending"?`<button class="btn small" onclick="admAdmit(${a.id})">Admit</button> <button class="btn ghost small" onclick="admDecline(${a.id})">Decline</button>`:a.status==="admitted"?`<span class="tag t-intake">Admitted · ${esc(a.student_no||"")}</span>`:`<span class="tag t-exam">Declined</span>`}
+   <button class="btn ghost small" onclick="admAppView(${a.id})">Details</button></td></tr>`;
+  return `<div class="card"><p style="color:var(--muted);font-size:14px;margin-bottom:12px">Online applications land here as well as on WhatsApp. Check the NRC photos on WhatsApp, then press <b>Admit</b>: the student gets the next student number. If the same NRC is already registered, the new course is added under their existing number.</p>
+  <h3>Waiting (${pend.length})</h3><div style="overflow-x:auto"><table><tr><th>Date</th><th>Applicant</th><th>Course</th><th></th></tr>${pend.map(row).join("")||"<tr><td colspan=4>No new applications.</td></tr>"}</table></div>
+  <h3 style="margin-top:20px">Done</h3><div style="overflow-x:auto"><table>${L.filter(a=>a.status!=="pending").map(row).join("")||"<tr><td>None yet.</td></tr>"}</table></div></div>`;
+}
+function admAppView(id){const a=ADM.apps.find(x=>x.id===id),d=a.data||{};const F=[["Course",d.course],["Start date",a.intake&&fromIso(a.intake)],["Full name",d.full_name],["NRC",d.nrc],["Date of birth",d.dob],["Sex",d.sex],["Nationality",d.nationality],["Phone",d.phone],["Email",d.email],["Address",d.address],["Education",d.education],["School",d.school],["Next of kin",d.kin_name],["Relationship",d.kin_relationship],["Kin phone",d.kin_phone],["Heard about us",d.heard],["Notes",d.notes]];
+  modal(`<span class="kicker">${esc(a.ref)}</span><h2 style="color:var(--deep);margin:6px 0 12px">${esc(a.full_name)}</h2><table class="fees">${F.map(([k,v])=>`<tr><td>${k}</td><td>${esc(v||"-")}</td></tr>`).join("")}</table>`)}
+async function admAdmit(id){try{const s=await rpc("admin_admit",{p_token:TOK(),p_app:id});toast("Admitted: "+s.student_no);ADM.students=await rpc("admin_students",{p_token:TOK()});await loadAdmin("applications");admLetter(s.student_no)}catch(e){toast(e.message)}}
+async function admDecline(id){if(!confirmBox("Decline this application?"))return;try{await rpc("admin_decline",{p_token:TOK(),p_app:id});loadAdmin("applications")}catch(e){toast(e.message)}}
+function admReports(){
+  return `<div class="card"><h3>Enrolment report</h3><div class="grid g3" style="gap:10px;align-items:end"><div><label class="lbl">Classes starting from</label><input type="date" id="rpFrom" value="2027-01-01"></div><div><label class="lbl">to</label><input type="date" id="rpTo" value="2027-12-31"></div><div><button class="btn" onclick="$('#rpOut').innerHTML=reportHTML()">Show report</button></div></div><div id="rpOut" style="margin-top:16px">${reportHTML()}</div></div>`;
+}
+function reportRows(){const f=$("#rpFrom")?.value||"2027-01-01",t=$("#rpTo")?.value||"2027-12-31";const out=[];ADM.students.forEach(s=>s.enrolments.forEach(e=>{if(e.intake>=f&&e.intake<=t)out.push({s,e})}));return out}
+function reportHTML(){
+  const R=reportRows(),by={},cls={},per={};R.forEach(({s,e})=>{by[e.course_id]=(by[e.course_id]||0)+1;const k=e.course_id+"|"+e.intake;cls[k]=(cls[k]||0)+1;per[s.student_no]=(per[s.student_no]||[]).concat(e)});
+  const multi=ADM.students.filter(s=>(per[s.student_no]||[]).length>1);
+  return `<div class="grid g4">${stat("s1",R.length,"Course places")}${stat("s2",Object.keys(per).length,"Students")}${stat("s4",multi.length,"On 2+ courses")}</div>
+  <div class="grid g2" style="margin-top:14px"><div><h3>By course</h3><table class="fees">${COURSES.map(c=>`<tr><td>${c.name}</td><td>${by[c.id]||0}</td></tr>`).join("")}<tr class="tot"><td>Total</td><td>${R.length}</td></tr></table></div>
+  <div><h3>By class</h3><table class="fees">${Object.entries(cls).sort().map(([k,n])=>{const [id,d]=k.split("|");return `<tr><td>${cname(id)} · ${fromIso(d)}</td><td>${n}</td></tr>`}).join("")||"<tr><td>No enrolments in these dates</td><td></td></tr>"}</table></div></div>
+  ${multi.length?`<h3 style="margin-top:14px">Students on more than one course</h3><table class="fees">${multi.map(s=>`<tr><td>${esc(s.student_no)} ${esc(s.full_name)}</td><td>${per[s.student_no].map(e=>cname(e.course_id)).join(", ")}</td></tr>`).join("")}</table>`:""}
+  <div style="margin-top:14px"><button class="btn ghost" onclick="exportReport()">⬇ Download Excel</button></div>`;
+}
+function csv(rows,name){const t=rows.map(r=>r.map(x=>`"${String(x??"").replace(/"/g,'""')}"`).join(",")).join("\r\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+t],{type:"text/csv"}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function exportStudents(){csv([["Student no.","Name","Phone","NRC","Course","Start date","Registered"],...ADM.students.flatMap(s=>(s.enrolments.length?s.enrolments:[{}]).map(e=>[s.student_no,s.full_name,s.phone,s.nrc,e.course_id?cname(e.course_id):"",e.intake||"",s.created_at.slice(0,10)]))],"ZVEC-students.csv")}
+function exportReport(){csv([["Student no.","Name","Phone","Course","Start date"],...reportRows().map(({s,e})=>[s.student_no,s.full_name,s.phone,cname(e.course_id),e.intake])],`ZVEC-enrolment-report-${$("#rpFrom").value}-to-${$("#rpTo").value}.csv`)}
+function admSettings(){
+  return `<div class="card" style="max-width:520px"><h3>Change the admin password</h3><form class="form" onsubmit="return admPass(event)"><label>Current password</label><input type="password" id="pOld" required><label>New password (at least 8 characters)</label><input type="password" id="pNew" required minlength="8"><label>New password again</label><input type="password" id="pNew2" required>
+  <button class="btn" type="submit">Change password</button></form><p style="font-size:13px;color:var(--muted);margin-top:10px">Everyone else signed in as admin is signed out when the password changes.</p></div>`;
+}
+async function admPass(e){e.preventDefault();if($("#pNew").value!==$("#pNew2").value){toast("The new passwords don't match");return false}
+  try{await rpc("admin_change_password",{p_token:TOK(),p_old:$("#pOld").value,p_new:$("#pNew").value});toast("Password changed");$("#pOld").value=$("#pNew").value=$("#pNew2").value=""}catch(err){toast(err.message)}return false}
+
+Object.assign(PAGES,{login:pubLogin,student:pubStudent,admin:pubAdmin});
+route();
 
 </script>
 </body>
